@@ -23,7 +23,7 @@ const lbls=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ref
 const aerial=L.layerGroup([sat,lbls]);
 // House numbers from the county address points, drawn below the permit dots when zoomed in close
 map.createPane('nums').style.zIndex=350;
-const NUMS=L.layerGroup().addTo(map),NUM_ZOOM=18;
+const NUMS=L.layerGroup().addTo(map),NUM_ZOOM=18.5;
 const drawNums=()=>{NUMS.clearLayers();if(map.getZoom()<NUM_ZOOM)return;const b=map.getBounds().pad(.2);A.forEach(([k,lat,lon])=>{if(b.contains([lat,lon]))NUMS.addLayer(L.marker([lat,lon],{pane:'nums',interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:null,html:`<span class="hn">${k.split(' ')[0]}</span>`})}));});};
 map.on('zoomend moveend',drawNums);
 // CommunityCore internal IDs (not derivable from permit #). Add more as "permit#":id
